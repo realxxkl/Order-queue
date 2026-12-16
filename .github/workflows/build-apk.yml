@@ -31,6 +31,16 @@ jobs:
         working-directory: epic-session-queue
         shell: bash
         run: |
+          if [[ -f gradle.properties ]]; then
+            if grep -q '^android.useAndroidX=' gradle.properties; then
+              sed -i 's/^android.useAndroidX=.*/android.useAndroidX=true/' gradle.properties
+            else
+              printf '\nandroid.useAndroidX=true\n' >> gradle.properties
+            fi
+          else
+            printf 'android.useAndroidX=true\n' > gradle.properties
+          fi
+
           if [[ ! -f ./gradlew || ! -f gradle/wrapper/gradle-wrapper.properties ]]; then
             if command -v gradle >/dev/null 2>&1; then
               gradle wrapper --gradle-version 8.7 --distribution-type bin
