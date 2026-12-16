@@ -24,7 +24,11 @@ jobs:
         with:
           packages: platform-tools
 
+      - name: Extract Android project
+        run: unzip -q epic-session-queue-android.zip -d .
+
       - name: Ensure Gradle 8.7 wrapper
+        working-directory: epic-session-queue
         shell: bash
         run: |
           if [[ ! -f ./gradlew || ! -f gradle/wrapper/gradle-wrapper.properties ]]; then
@@ -39,10 +43,11 @@ jobs:
           chmod +x ./gradlew
 
       - name: Assemble debug APK
+        working-directory: epic-session-queue
         run: ./gradlew assembleDebug --stacktrace
 
       - name: Upload debug APK
         uses: actions/upload-artifact@v4
         with:
           name: epic-session-queue-debug-apk
-          path: app/build/outputs/apk/debug/app-debug.apk
+          path: epic-session-queue/app/build/outputs/apk/debug/app-debug.apk
